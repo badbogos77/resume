@@ -1,0 +1,34 @@
+/* 커스텀 스타일 (Tailwind 외 보조) */
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+
+/* 스크롤 리빌 */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Hero 형광펜 강조 (로드 시 1회) */
+.hl { color: inherit; padding: 0 .1em; background: linear-gradient(transparent 60%, #FFE23D 60%) no-repeat left / 0% 100%; animation: hl-draw .9s .3s ease-out forwards; }
+@keyframes hl-draw { to { background-size: 100% 100%; } }
+
+/* 마스코트 흔들기 */
+@keyframes wiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-2deg); } 75% { transform: rotate(2deg); } }
+.mascot:hover { animation: wiggle .6s ease-in-out; }
+
+/* 스킬 바 */
+.bar > span { display: block; height: 100%; width: 0; border-radius: inherit; background: #FFE23D; transition: width 1.1s cubic-bezier(.2,.8,.2,1); }
+
+/* 타임라인 */
+.timeline { position: relative; }
+.timeline::before { content: ''; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: #e2e8f0; }
+.dark .timeline::before { background: #334155; }
+.dot { position: absolute; left: 0; top: 8px; width: 16px; height: 16px; border-radius: 50%; background: #FFE23D; border: 3px solid #3A3D4A; }
+
+dialog::backdrop { background: rgba(15, 17, 23, .6); }
+dialog { max-height: 85vh; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .mascot:hover { animation: none; }
+  .hl { animation: none; background-size: 100% 100%; }
+  .bar > span { transition: none; }
+}
